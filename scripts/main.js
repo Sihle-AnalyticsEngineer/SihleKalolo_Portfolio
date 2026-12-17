@@ -280,6 +280,132 @@ function initStoryJourney() {
 }
 
 /**
+ * NYC 311 Showcase: 7-Stage Roadmap Selector & Step 1 Visual Sequence
+ */
+function initNycShowcase() {
+  const journey = document.querySelector('[data-nyc-journey]');
+  if (journey) {
+    const stageButtons = Array.from(journey.querySelectorAll('[data-nyc-stage]'));
+    const statusTag = journey.querySelector('[data-nyc-stage-tag]');
+    const statusText = journey.querySelector('[data-nyc-stage-text]');
+
+    const stageDetails = [
+      {
+        tag: 'Stage 01 · Active',
+        title: 'The Business Problem',
+        summary: 'Establish why NYC needs operational visibility into service request resolution, backlogs, and incoming workload in Step 1 below.',
+      },
+      {
+        tag: 'Stage 02 · Next Up',
+        title: 'Data Ingestion',
+        summary: 'NYC Open Data API extraction in Python, persisted as JSON Lines and loaded into MySQL (next step to be documented).',
+      },
+      {
+        tag: 'Stage 03 · Roadmap',
+        title: 'Data Integration',
+        summary: 'Connecting local MySQL storage through an On-premises Data Gateway into a Microsoft Fabric Lakehouse.',
+      },
+      {
+        tag: 'Stage 04 · Roadmap',
+        title: 'Data Transformation',
+        summary: 'Medallion progression across Bronze, Silver, and Gold layers with schema validation, cleansing, and analytical modelling.',
+      },
+      {
+        tag: 'Stage 05 · Roadmap',
+        title: 'Business Intelligence',
+        summary: 'Power BI dashboards designed to answer the three operational questions around resolution time, backlogs, and agency load.',
+      },
+      {
+        tag: 'Stage 06 · Roadmap',
+        title: 'Workload Forecasting',
+        summary: 'Forecasting incoming requests and expected closures to anticipate future workload and backlog pressure.',
+      },
+      {
+        tag: 'Stage 07 · Roadmap',
+        title: 'Engineering Challenges & Lessons',
+        summary: 'Root cause analysis, data quality findings, and why Fabric daily pipeline automation was paused due to connection and credential-access limits.',
+      },
+    ];
+
+    stageButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        stageButtons.forEach((item, itemIdx) => {
+          const active = itemIdx === idx;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+
+        const detail = stageDetails[idx];
+        if (detail && statusTag && statusText) {
+          statusTag.textContent = detail.tag;
+          statusText.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = `${detail.title}: `;
+          statusText.append(strong, document.createTextNode(detail.summary));
+        }
+      });
+    });
+  }
+
+  const simButtons = Array.from(document.querySelectorAll('[data-sim-step]'));
+  const simCards = Array.from(document.querySelectorAll('[data-sim-card]'));
+  if (!simButtons.length || !simCards.length) return;
+
+  let userInteracted = false;
+  let autoTimers = [];
+
+  function setSimStep(stepIdx) {
+    simButtons.forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === stepIdx);
+    });
+    simCards.forEach((card) => {
+      const cardIdx = Number(card.dataset.simCard);
+      card.classList.toggle('is-highlighted', cardIdx === stepIdx);
+    });
+  }
+
+  function clearAutoTimers() {
+    for (const timer of autoTimers) {
+      window.clearTimeout(timer);
+    }
+    autoTimers = [];
+  }
+
+  simButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      userInteracted = true;
+      clearAutoTimers();
+      setSimStep(Number(btn.dataset.simStep));
+    });
+  });
+
+  // Subtle one-time opening sequence progression when #impact enters view
+  const stepSection = document.querySelector('.nyc-step-problem');
+  if (stepSection && !prefersReducedMotion.matches && 'IntersectionObserver' in window) {
+    const seqObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !userInteracted) {
+            obs.unobserve(entry.target);
+            setSimStep(0);
+            autoTimers.push(
+              window.setTimeout(() => {
+                if (!userInteracted) setSimStep(1);
+              }, 1600),
+              window.setTimeout(() => {
+                if (!userInteracted) setSimStep(2);
+              }, 3200)
+            );
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    seqObserver.observe(stepSection);
+  }
+}
+
+/**
  * Initialize event listeners and initial hash state
  */
 function init() {
@@ -339,6 +465,7 @@ function init() {
 
   initRevealObserver();
   initStoryJourney();
+  initNycShowcase();
 
   // Initial state: honor direct URL hash if present, otherwise evaluate scroll position
   const initialHash = window.location.hash.replace(/^#/, '');
