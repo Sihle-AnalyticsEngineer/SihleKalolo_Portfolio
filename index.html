@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sihle Kalolo — Analytics Engineer &amp; Data Storyteller</title>
+  <meta
+    name="description"
+    content="Portfolio of Sihle Kalolo, an emerging Analytics Engineer and data storyteller turning raw data into clear, honest information."
+  >
+  <script>
+    // Progressive enhancement marker so reveal styles only apply when JS is active
+    document.documentElement.classList.add('js-enabled');
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Sihle Kalolo, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="1.5" y="1.5" width="19" height="19" rx="4" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="7" cy="15" r="1.75" fill="currentColor" />
+            <circle cx="11" cy="11" r="1.75" fill="currentColor" />
+            <circle cx="15" cy="7" r="1.75" fill="currentColor" />
+            <path d="M7 15L11 11L15 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Sihle Kalolo</span>
+          <span class="brand-role">Analytics Engineering</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#the-story" data-nav-link="the-story">The Story</a></li>
+          <li><a class="nav-link" href="#impact" data-nav-link="impact">Impact</a></li>
+          <li><a class="nav-link" href="#arsenal" data-nav-link="arsenal">Arsenal</a></li>
+          <li><a class="nav-link" href="#connect" data-nav-link="connect">Connect</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open navigation menu"
+        data-menu-toggle
+      >
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="mobile-nav-backdrop" data-mobile-backdrop hidden></div>
+    <nav
+      id="mobile-nav"
+      class="mobile-nav"
+      aria-label="Mobile navigation"
+      hidden
+      data-mobile-nav
+    >
+      <div class="container mobile-nav-inner">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#the-story" data-nav-link="the-story">The Story</a></li>
+          <li><a class="mobile-nav-link" href="#impact" data-nav-link="impact">Impact</a></li>
+          <li><a class="mobile-nav-link" href="#arsenal" data-nav-link="arsenal">Arsenal</a></li>
+          <li><a class="mobile-nav-link" href="#connect" data-nav-link="connect">Connect</a></li>
+        </ul>
+        <p class="mobile-nav-note">
+          Emerging Analytics Engineer &amp; Data Storyteller
+        </p>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Sihle Kalolo · Emerging Analytics Engineer &amp; Data Storyteller
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            Turning raw data into useful information and communicating what it means.
+          </h1>
+          <p class="hero-lead">
+            I build structured data workflows—from initial profiling through Bronze, Silver, and Gold layers—and translate the results into clear analysis that people can read, question, and act on.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#impact">
+              Explore the NYC311 case study
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="#the-story">Read my story</a>
+          </div>
+          <dl class="hero-meta" aria-label="Portfolio overview">
+            <div class="hero-meta-item">
+              <dt>Focus</dt>
+              <dd>Data modeling, descriptive analytics &amp; forecasting</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Featured Project</dt>
+              <dd>NYC311 layered pipeline &amp; weekly workload forecasting</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Location</dt>
+              <dd><span class="placeholder-inline">[Placeholder: City / Remote availability]</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-schematic" aria-label="Analytics workflow schematic">
+          <div class="schematic-card">
+            <div class="schematic-header">
+              <span class="schematic-kicker">System Lineage</span>
+              <span class="schematic-tag">Editorial Overview</span>
+            </div>
+            <svg
+              class="lineage-svg"
+              viewBox="0 0 380 310"
+              role="img"
+              aria-labelledby="lineage-title lineage-desc"
+            >
+              <title id="lineage-title">Connected data workflow from source extract to communication</title>
+              <desc id="lineage-desc">
+                Five connected stages: Source Extract, Bronze raw layer, Silver standardized layer, Gold analytics tables, and Narrative delivery in Power BI and forecasting.
+              </desc>
+
+              <!-- Connecting spine -->
+              <line x1="38" y1="36" x2="38" y2="274" class="lineage-line" />
+              <line x1="38" y1="155" x2="72" y2="155" class="lineage-branch" />
+              <line x1="38" y1="215" x2="72" y2="215" class="lineage-branch" />
+              <line x1="38" y1="274" x2="72" y2="274" class="lineage-branch" />
+
+              <!-- Node 1: Source Extract -->
+              <circle cx="38" cy="36" r="6" class="node-ring" />
+              <circle cx="38" cy="36" r="2.5" class="node-core" />
+              <g transform="translate(64, 16)">
+                <rect x="0" y="0" width="296" height="42" rx="6" class="stage-box" />
+                <text x="14" y="18" class="stage-label">01 · INGESTION &amp; PROFILING</text>
+                <text x="14" y="33" class="stage-desc">Update-time-selected project extract</text>
+              </g>
+
+              <!-- Node 2: Bronze -->
+              <circle cx="38" cy="96" r="6" class="node-ring node-ring-warm" />
+              <circle cx="38" cy="96" r="2.5" class="node-core node-core-warm" />
+              <g transform="translate(64, 76)">
+                <rect x="0" y="0" width="296" height="42" rx="6" class="stage-box" />
+                <text x="14" y="18" class="stage-label">02 · BRONZE LAYER</text>
+                <text x="14" y="33" class="stage-desc">Preserved raw records &amp; schema checks</text>
+              </g>
+
+              <!-- Node 3: Silver -->
+              <circle cx="38" cy="155" r="6" class="node-ring" />
+              <circle cx="38" cy="155" r="2.5" class="node-core" />
+              <g transform="translate(64, 135)">
+                <rect x="0" y="0" width="296" height="42" rx="6" class="stage-box" />
+                <text x="14" y="18" class="stage-label">03 · SILVER LAYER</text>
+                <text x="14" y="33" class="stage-desc">Cleaned types, agencies &amp; timestamps</text>
+              </g>
+
+              <!-- Node 4: Gold -->
+              <circle cx="38" cy="215" r="6" class="node-ring node-ring-warm" />
+              <circle cx="38" cy="215" r="2.5" class="node-core node-core-warm" />
+              <g transform="translate(64, 195)">
+                <rect x="0" y="0" width="296" height="42" rx="6" class="stage-box" />
+                <text x="14" y="18" class="stage-label">04 · GOLD LAYER</text>
+                <text x="14" y="33" class="stage-desc">Analytics-ready models for reporting</text>
+              </g>
+
+              <!-- Node 5: Communication -->
+              <circle cx="38" cy="274" r="6" class="node-ring node-ring-active" />
+              <circle cx="38" cy="274" r="3" class="node-core" />
+              <g transform="translate(64, 254)">
+                <rect x="0" y="0" width="296" height="42" rx="6" class="stage-box stage-box-accent" />
+                <text x="14" y="18" class="stage-label">05 · ANALYSIS &amp; STORY</text>
+                <text x="14" y="33" class="stage-desc">Power BI exploration &amp; weekly forecasts</text>
+              </g>
+            </svg>
+            <p class="schematic-caption">
+              Workflow principle: keep transformations traceable so every chart and forecast stays grounded in what the source data actually supports.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: The Story -->
+    <section id="the-story" class="section section-alt" aria-labelledby="the-story-heading" data-section="the-story">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-index">01 / The Story</p>
+          <h2 id="the-story-heading" class="section-title">
+            Bridging data structure and clear human explanation.
+          </h2>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-narrative" data-reveal>
+            <p class="lead-paragraph">
+              Good analytics work rarely fails because of a shortage of charts. It usually breaks down earlier—when messy source records are rushed into summaries without documenting how fields were cleaned, what time window was selected, or where uncertainty begins.
+            </p>
+            <p>
+              As an emerging Analytics Engineer and data storyteller, my learning journey centers on both halves of that problem: building dependable, layered data pipelines and communicating findings in plain language without overclaiming.
+            </p>
+            <p>
+              Through my NYC311 analytics project, I have practiced working through the full arc—profiling raw public service request extracts, separating transformations across Bronze, Silver, and Gold stages, exploring agency patterns in Power BI, and preparing weekly workload forecasts alongside clear notes on what still needs validation.
+            </p>
+
+            <div class="placeholder-card" role="note" aria-label="Editable personal background placeholder">
+              <div class="placeholder-badge">Editable Placeholder</div>
+              <p>
+                <strong>Personal background &amp; motivation:</strong> Add two or three sentences here about your path into analytics engineering, what drew you to public-sector or operational data, and the kinds of teams or problems you want to work on next.
+              </p>
+            </div>
+          </div>
+
+          <aside class="story-principles" aria-label="Working principles" data-reveal>
+            <h3 class="subsection-title">How I approach data work</h3>
+            <ol class="principle-list">
+              <li class="principle-item">
+                <span class="principle-num" aria-hidden="true">01</span>
+                <div>
+                  <h4>Profile before modeling</h4>
+                  <p>Inspect schemas, null patterns, and selection boundaries first so downstream assumptions stay visible.</p>
+                </div>
+              </li>
+              <li class="principle-item">
+                <span class="principle-num" aria-hidden="true">02</span>
+                <div>
+                  <h4>Separate raw from curated</h4>
+                  <p>Use Bronze, Silver, and Gold layers to keep source extracts intact, logic testable, and metrics consistent.</p>
+                </div>
+              </li>
+              <li class="principle-item">
+                <span class="principle-num" aria-hidden="true">03</span>
+                <div>
+                  <h4>State what the data does not prove</h4>
+                  <p>Pair every visual or forecast with honest scope notes—especially when extracts are filtered or validations are pending.</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Impact -->
+    <section id="impact" class="section" aria-labelledby="impact-heading" data-section="impact">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-index">02 / Impact</p>
+          <h2 id="impact-heading" class="section-title">
+            Featured case study: NYC311 analytics &amp; workload forecasting.
+          </h2>
+          <p class="section-intro">
+            An end-to-end project and learning journey transforming an update-time-selected NYC311 extract into structured tables, descriptive Power BI analysis, and weekly agency workload forecasts.
+          </p>
+        </div>
+
+        <article class="case-study" aria-labelledby="case-study-title" data-reveal>
+          <header class="case-study-header">
+            <div>
+              <p class="case-study-kicker">Project Case Study · In Progress</p>
+              <h3 id="case-study-title" class="case-study-title">
+                NYC311 Service Request Pipeline &amp; Weekly Agency Forecasting
+              </h3>
+            </div>
+            <div class="case-study-status">
+              <span class="status-pill">Project &amp; Learning Journey</span>
+            </div>
+          </header>
+
+          <div class="pipeline-steps">
+            <article class="pipeline-card">
+              <div class="pipeline-card-top">
+                <span class="stage-chip">Stage 01</span>
+                <span class="stage-layer">Source &amp; Profiling</span>
+              </div>
+              <h4>Data Ingestion &amp; Profiling</h4>
+              <p>
+                Ingested an <strong>update-time-selected project extract</strong> of NYC311 service requests. Profiled column completeness, timestamp behavior, and agency categories to understand exactly what the extract covers—and what it leaves out.
+              </p>
+            </article>
+
+            <article class="pipeline-card">
+              <div class="pipeline-card-top">
+                <span class="stage-chip stage-chip-warm">Stage 02</span>
+                <span class="stage-layer">Bronze · Silver · Gold</span>
+              </div>
+              <h4>Layered Data Workflow</h4>
+              <p>
+                Structured transformations across Bronze (preserved raw extract), Silver (standardized schemas, cleaned dates, and normalized agency keys), and Gold (aggregated analytical views built for reporting and time-series prep).
+              </p>
+            </article>
+
+            <article class="pipeline-card">
+              <div class="pipeline-card-top">
+                <span class="stage-chip">Stage 03</span>
+                <span class="stage-layer">Power BI</span>
+              </div>
+              <h4>Descriptive Analysis</h4>
+              <p>
+                Built Power BI views to examine request patterns across agencies, complaint categories, and weekly cadence—turning curated Gold tables into clear visual context rather than isolated raw counts.
+              </p>
+            </article>
+
+            <article class="pipeline-card">
+              <div class="pipeline-card-top">
+                <span class="stage-chip stage-chip-warm">Stage 04</span>
+                <span class="stage-layer">Forecasting</span>
+              </div>
+              <h4>Weekly Agency Workload Forecasting</h4>
+              <p>
+                Produced weekly agency workload forecasts, including saved November projections. Comparing those saved November forecasts against newly refreshed actual data remains an upcoming validation step.
+              </p>
+            </article>
+          </div>
+
+          <div class="case-study-notes">
+            <div class="callout-note" role="note" aria-label="Data scope and validation transparency">
+              <h4>Scope &amp; Validation Notes</h4>
+              <ul>
+                <li>
+                  <strong>Extract boundary:</strong> This project uses an update-time-selected NYC311 extract and does not represent every request received by NYC311.
+                </li>
+                <li>
+                  <strong>Validation status:</strong> Saved November workload forecasts have not yet been evaluated against newly refreshed actuals; forecast accuracy review is planned as the next step.
+                </li>
+              </ul>
+            </div>
+
+            <div class="placeholder-card" role="note" aria-label="Editable case study artifacts placeholder">
+              <div class="placeholder-badge">Editable Placeholder</div>
+              <p>
+                <strong>Case study links &amp; verified details:</strong> Add links to your GitHub repository, architecture diagram, Power BI report snapshots, or confirmed extract summary figures once you are ready to publish them.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Arsenal -->
+    <section id="arsenal" class="section section-alt" aria-labelledby="arsenal-heading" data-section="arsenal">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-index">03 / Arsenal</p>
+          <h2 id="arsenal-heading" class="section-title">
+            Capabilities, practices, and growing toolkit.
+          </h2>
+          <p class="section-intro">
+            Organized around the core stages of turning raw operational records into trustworthy analysis. Unconfirmed tool specifics are marked as placeholders for you to fill in.
+          </p>
+        </div>
+
+        <div class="arsenal-grid">
+          <article class="arsenal-card" data-reveal>
+            <div class="arsenal-card-header">
+              <span class="arsenal-code">01</span>
+              <h3>Data Engineering &amp; Modeling</h3>
+            </div>
+            <p class="arsenal-summary">
+              Structuring raw extracts into clean, auditable layers that downstream analysts and reports can rely on.
+            </p>
+            <ul class="tag-list">
+              <li>Data ingestion &amp; profiling</li>
+              <li>Bronze / Silver / Gold architecture</li>
+              <li>Schema standardization</li>
+              <li>Time-window &amp; scope documentation</li>
+            </ul>
+            <p class="placeholder-line">
+              <span class="placeholder-inline">[Placeholder: Add SQL dialect, Python, dbt, or storage tools you used]</span>
+            </p>
+          </article>
+
+          <article class="arsenal-card" data-reveal>
+            <div class="arsenal-card-header">
+              <span class="arsenal-code">02</span>
+              <h3>Analytics &amp; Forecasting</h3>
+            </div>
+            <p class="arsenal-summary">
+              Connecting historical service patterns to forward-looking weekly workload estimates with clear validation plans.
+            </p>
+            <ul class="tag-list">
+              <li>Descriptive trend analysis</li>
+              <li>Weekly agency aggregation</li>
+              <li>Workload forecasting</li>
+              <li>Forecast-vs-actual validation design</li>
+            </ul>
+            <p class="placeholder-line">
+              <span class="placeholder-inline">[Placeholder: Add forecasting packages or statistical methods]</span>
+            </p>
+          </article>
+
+          <article class="arsenal-card" data-reveal>
+            <div class="arsenal-card-header">
+              <span class="arsenal-code">03</span>
+              <h3>Visual Storytelling &amp; Clarity</h3>
+            </div>
+            <p class="arsenal-summary">
+              Communicating what the data shows—and where its boundaries sit—so stakeholders make informed calls.
+            </p>
+            <ul class="tag-list">
+              <li>Power BI descriptive reporting</li>
+              <li>Executive &amp; operational framing</li>
+              <li>Caveat-aware narrative writing</li>
+              <li>Clear metric definitions</li>
+            </ul>
+            <p class="placeholder-line">
+              <span class="placeholder-inline">[Placeholder: Add Power BI features (DAX, Power Query) or other BI tools]</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Connect -->
+    <section id="connect" class="section" aria-labelledby="connect-heading" data-section="connect">
+      <div class="container">
+        <div class="connect-layout">
+          <div class="connect-intro" data-reveal>
+            <p class="section-index">04 / Connect</p>
+            <h2 id="connect-heading" class="section-title">
+              Open to conversations about analytics engineering and data storytelling.
+            </h2>
+            <p>
+              Whether you are hiring for an emerging analytics engineering role, reviewing the NYC311 case study, or interested in collaborating on structured data projects, I would be glad to connect.
+            </p>
+            <div class="placeholder-card" role="note" aria-label="Editable contact note placeholder">
+              <div class="placeholder-badge">Editable Placeholder</div>
+              <p>
+                <strong>Availability &amp; preferences:</strong> Replace the channel placeholders on the right with your active email and profile URLs, and add a short note on the roles or collaborations you are open to.
+              </p>
+            </div>
+          </div>
+
+          <div class="connect-channels" data-reveal>
+            <h3 class="subsection-title">Direct channels</h3>
+            <ul class="channel-list">
+              <li class="channel-item">
+                <div>
+                  <span class="channel-label">Email</span>
+                  <span class="channel-value placeholder-inline">[Placeholder: your.email@example.com]</span>
+                </div>
+                <span class="channel-hint">Primary contact</span>
+              </li>
+              <li class="channel-item">
+                <div>
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-value placeholder-inline">[Placeholder: github.com/your-handle]</span>
+                </div>
+                <span class="channel-hint">Code &amp; notebooks</span>
+              </li>
+              <li class="channel-item">
+                <div>
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-value placeholder-inline">[Placeholder: linkedin.com/in/your-handle]</span>
+                </div>
+                <span class="channel-hint">Professional profile</span>
+              </li>
+              <li class="channel-item">
+                <div>
+                  <span class="channel-label">Resume / CV</span>
+                  <span class="channel-value placeholder-inline">[Placeholder: Link or PDF once ready]</span>
+                </div>
+                <span class="channel-hint">Optional download</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <p class="footer-name">Sihle Kalolo</p>
+        <p class="footer-tagline">Emerging Analytics Engineer &amp; Data Storyteller</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-nav">
+          <li><a href="#the-story">The Story</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#arsenal">Arsenal</a></li>
+          <li><a href="#connect">Connect</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
