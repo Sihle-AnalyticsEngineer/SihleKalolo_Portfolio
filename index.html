@@ -225,7 +225,7 @@
     <!-- Section 1: The Story -->
     <section id="the-story" class="section section-alt" aria-labelledby="the-story-heading" data-section="the-story">
       <div class="container">
-        <div class="section-header" data-reveal>
+        <div class="section-header story-section-header" data-reveal>
           <p class="section-index">
             <svg class="section-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -234,57 +234,479 @@
             <span>01 / The Story</span>
           </p>
           <h2 id="the-story-heading" class="section-title">
-            Bridging data structure and clear human explanation.
+            From understanding code to engineering trustworthy information.
           </h2>
+          <p class="section-intro">
+            My progression has not been a series of unrelated career pivots, but a steady zoom-out across the full lifecycle—from how systems are built, to how data produces information, to how reliable pipelines support real business decisions.
+          </p>
         </div>
 
-        <div class="story-grid">
-          <div class="story-narrative" data-reveal>
-            <p class="lead-paragraph">
-              Good analytics work rarely fails because of a shortage of charts. It usually breaks down earlier—when messy source records are rushed into summaries without documenting how fields were cleaned, what time window was selected, or where uncertainty begins.
-            </p>
-            <p>
-              As an emerging Analytics Engineer and data storyteller, my learning journey centers on both halves of that problem: building dependable, layered data pipelines and communicating findings in plain language without overclaiming.
-            </p>
-            <p>
-              Through my NYC311 analytics project, I have practiced working through the full arc—profiling raw public service request extracts, separating transformations across Bronze, Silver, and Gold stages, exploring agency patterns in Power BI, and preparing weekly workload forecasts alongside clear notes on what still needs validation.
-            </p>
+        <ol class="evolution-strip" aria-label="Evolution of thinking" data-reveal>
+          <li class="evolution-step">
+            <span class="evolution-label">01 · Software Engineering</span>
+            <span class="evolution-note">How systems are built</span>
+          </li>
+          <li class="evolution-step">
+            <span class="evolution-label">02 · Data Science</span>
+            <span class="evolution-note">How data yields insight</span>
+          </li>
+          <li class="evolution-step">
+            <span class="evolution-label">03 · Data Analytics</span>
+            <span class="evolution-note">How insight serves business</span>
+          </li>
+          <li class="evolution-step">
+            <span class="evolution-label">04 · Analytics Engineering</span>
+            <span class="evolution-note">Reliable data foundations</span>
+          </li>
+          <li class="evolution-step evolution-step-current">
+            <span class="evolution-label">05 · Data Engineering</span>
+            <span class="evolution-note">End-to-end pipelines</span>
+          </li>
+        </ol>
 
-            <div class="placeholder-card" role="note" aria-label="Editable personal background placeholder">
-              <div class="placeholder-badge">Editable Placeholder</div>
+        <div class="story-journey" data-story-journey data-reveal>
+          <!-- Chapter 1 -->
+          <button
+            type="button"
+            id="story-tab-1"
+            class="chapter-tab is-active"
+            aria-expanded="true"
+            aria-controls="story-panel-1"
+            data-chapter-tab="0"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 01</span>
+              <span class="chapter-title">The Beginning — Software Engineering</span>
+              <span class="chapter-subtitle">Technical foundations &amp; mentoring at WeThinkCode_</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-1"
+            class="chapter-panel is-active"
+            aria-labelledby="story-panel-heading-1"
+            data-chapter-panel="0"
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 01 of 06</span>
+              <span class="chapter-lens">Systems Foundation</span>
+            </div>
+            <h3 id="story-panel-heading-1" class="chapter-panel-title">
+              The Beginning — Software Engineering
+            </h3>
+            <p class="chapter-panel-lead">
+              Understanding how systems are structured, tested, and debugged gave me my earliest engineering habits.
+            </p>
+            <div class="chapter-body">
               <p>
-                <strong>Personal background &amp; motivation:</strong> Add two or three sentences here about your path into analytics engineering, what drew you to public-sector or operational data, and the kinds of teams or problems you want to work on next.
+                My technical path started in software engineering, where I learned how to break ambiguous problems into logical steps and write maintainable code. Serving as a Technical Mentor at <strong>WeThinkCode_</strong> sharpened those fundamentals—helping peers reason through bugs meant explaining concepts clearly rather than just fixing syntax.
+              </p>
+              <p>
+                That period built my confidence in programming and structured problem-solving. At the same time, it clarified an honest realisation: pure application development was not yet the direction where I felt most engaged.
               </p>
             </div>
-          </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 1 takeaways">
+              <li>Programming &amp; debugging fundamentals</li>
+              <li>Technical mentoring at WeThinkCode_</li>
+              <li>Structured problem decomposition</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev disabled aria-label="Previous chapter (none)">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next aria-label="Next chapter: The Curiosity">
+                Next: The Curiosity
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
 
-          <aside class="story-principles" aria-label="Working principles" data-reveal>
-            <h3 class="subsection-title">How I approach data work</h3>
-            <ol class="principle-list">
-              <li class="principle-item">
-                <span class="principle-num" aria-hidden="true">01</span>
-                <div>
-                  <h4>Profile before modeling</h4>
-                  <p>Inspect schemas, null patterns, and selection boundaries first so downstream assumptions stay visible.</p>
-                </div>
-              </li>
-              <li class="principle-item">
-                <span class="principle-num" aria-hidden="true">02</span>
-                <div>
-                  <h4>Separate raw from curated</h4>
-                  <p>Use Bronze, Silver, and Gold layers to keep source extracts intact, logic testable, and metrics consistent.</p>
-                </div>
-              </li>
-              <li class="principle-item">
-                <span class="principle-num" aria-hidden="true">03</span>
-                <div>
-                  <h4>State what the data does not prove</h4>
-                  <p>Pair every visual or forecast with honest scope notes—especially when extracts are filtered or validations are pending.</p>
-                </div>
-              </li>
-            </ol>
-          </aside>
+          <!-- Chapter 2 -->
+          <button
+            type="button"
+            id="story-tab-2"
+            class="chapter-tab"
+            aria-expanded="false"
+            aria-controls="story-panel-2"
+            data-chapter-tab="1"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                <path d="M3 12A9 3 0 0 0 21 12" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 02</span>
+              <span class="chapter-title">The Curiosity — Discovering Data</span>
+              <span class="chapter-subtitle">How raw records become usable information</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-2"
+            class="chapter-panel"
+            aria-labelledby="story-panel-heading-2"
+            data-chapter-panel="1"
+            hidden
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 02 of 06</span>
+              <span class="chapter-lens">Data Foundations</span>
+            </div>
+            <h3 id="story-panel-heading-2" class="chapter-panel-title">
+              The Curiosity — Discovering Data
+            </h3>
+            <p class="chapter-panel-lead">
+              A shift in curiosity: moving from building software logic to asking where the information behind decisions actually comes from.
+            </p>
+            <div class="chapter-body">
+              <p>
+                Inspired in part by <em>The Matrix</em> and the idea that information quietly drives much of how modern systems operate, I began looking past interfaces to the origins of the numbers people rely on. Information does not appear ready-made—it is derived from data.
+              </p>
+              <p>
+                Studying Data Science through <strong>ExploreAI Academy</strong> gave me structured exposure to how raw data is collected, ingested, transformed, and processed into insight—and sparked a lasting interest in what happens before an analysis ever begins.
+              </p>
+            </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 2 takeaways">
+              <li>ExploreAI Academy Data Science curriculum</li>
+              <li>Collection, ingestion &amp; processing basics</li>
+              <li>Tracing information back to source data</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev aria-label="Previous chapter: The Beginning">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next aria-label="Next chapter: The AI Trap">
+                Next: The AI Trap
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Chapter 3 -->
+          <button
+            type="button"
+            id="story-tab-3"
+            class="chapter-tab"
+            aria-expanded="false"
+            aria-controls="story-panel-3"
+            data-chapter-tab="2"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 03</span>
+              <span class="chapter-title">The AI Trap — Learning the Hard Way</span>
+              <span class="chapter-subtitle">Choosing depth and explainability over shortcuts</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-3"
+            class="chapter-panel"
+            aria-labelledby="story-panel-heading-3"
+            data-chapter-panel="2"
+            hidden
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 03 of 06</span>
+              <span class="chapter-lens">Accountability &amp; Fundamentals</span>
+            </div>
+            <h3 id="story-panel-heading-3" class="chapter-panel-title">
+              The AI Trap — Learning the Hard Way
+            </h3>
+            <p class="chapter-panel-lead">
+              Having working code is not the same as understanding the engineering decisions behind it.
+            </p>
+            <div class="chapter-body">
+              <p>
+                Early on, I built portfolio projects in public procurement intelligence and air quality prediction. Trying to look impressive quickly, I leaned too heavily on AI-generated and copied implementations rather than working slowly through every design choice myself.
+              </p>
+              <p>
+                During a technical interview, I struggled to explain one of those projects cleanly. That moment reset my standards: AI is valuable for accelerating iteration, never as a substitute for fundamentals, explainability, and owning every line of logic you ship.
+              </p>
+            </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 3 takeaways">
+              <li>Public procurement &amp; air quality projects</li>
+              <li>Accountability for every engineering choice</li>
+              <li>AI as an accelerator, never a crutch</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev aria-label="Previous chapter: The Curiosity">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next aria-label="Next chapter: The Mindset Shift">
+                Next: The Mindset Shift
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Chapter 4 -->
+          <button
+            type="button"
+            id="story-tab-4"
+            class="chapter-tab"
+            aria-expanded="false"
+            aria-controls="story-panel-4"
+            data-chapter-tab="3"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 04</span>
+              <span class="chapter-title">The Mindset Shift — Business First, Data Second</span>
+              <span class="chapter-subtitle">Problem framing before tools on real project work</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-4"
+            class="chapter-panel"
+            aria-labelledby="story-panel-heading-4"
+            data-chapter-panel="3"
+            hidden
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 04 of 06</span>
+              <span class="chapter-lens">Core Philosophy</span>
+            </div>
+            <h3 id="story-panel-heading-4" class="chapter-panel-title">
+              The Mindset Shift — Business First, Data Second
+            </h3>
+            <blockquote class="chapter-quote">
+              “I’m not a tools guy. I’m a problem-solver. Business First. Data Second.”
+            </blockquote>
+            <div class="chapter-body">
+              <p>
+                Work-integrated learning at <strong>Sand Technologies</strong> on the <strong>Thames Water</strong> project gave me hands-on exposure to data analysis, data quality, transformation, and reporting. Watching how operational questions depend on clean upstream data pulled me toward the engineering processes behind analytics, while studying the <strong>Microsoft Power BI Data Analyst</strong> certification curriculum strengthened how I frame metrics for decision-makers.
+              </p>
+              <p>
+                That experience cemented a simple rule: first understand which nail needs hitting, then choose the appropriate hammer. Tools like <strong>SQL, Python, dbt, Microsoft Fabric, Databricks, and Power BI</strong> matter—but only when selected to fit the business problem and data reality in front of you.
+              </p>
+            </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 4 takeaways">
+              <li>Sand Technologies · Thames Water WIL exposure</li>
+              <li>Data quality, transformation &amp; reporting</li>
+              <li>Problem-led tool selection (SQL, Python, dbt, Fabric, Databricks, Power BI)</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev aria-label="Previous chapter: The AI Trap">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next aria-label="Next chapter: Finding My Direction">
+                Next: Finding My Direction
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Chapter 5 -->
+          <button
+            type="button"
+            id="story-tab-5"
+            class="chapter-tab"
+            aria-expanded="false"
+            aria-controls="story-panel-5"
+            data-chapter-tab="4"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="8" x="3" y="3" rx="2" />
+                <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+                <rect width="8" height="8" x="13" y="13" rx="2" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 05</span>
+              <span class="chapter-title">Finding My Direction — Analytics Engineering</span>
+              <span class="chapter-subtitle">At the intersection of pipelines &amp; business clarity</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-5"
+            class="chapter-panel"
+            aria-labelledby="story-panel-heading-5"
+            data-chapter-panel="4"
+            hidden
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 05 of 06</span>
+              <span class="chapter-lens">Analytics Engineering</span>
+            </div>
+            <h3 id="story-panel-heading-5" class="chapter-panel-title">
+              Finding My Direction — Analytics Engineering
+            </h3>
+            <p class="chapter-panel-lead">
+              Analytics and engineering are strongest when they work as one continuous discipline rather than separate silos.
+            </p>
+            <div class="chapter-body">
+              <p>
+                As my focus matured, I gravitated toward the craft of data ingestion, transformation, dimensional and analytical modelling, quality validation, and repeatable pipeline development. Clean reporting is rarely a visual design problem—it is an upstream modelling and trust problem.
+              </p>
+              <p>
+                Analytics engineering sits right where I do my best thinking: combining sound data engineering practices with an analyst’s instinct for how stakeholders actually read numbers, question edge cases, and make decisions.
+              </p>
+            </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 5 takeaways">
+              <li>Ingestion, transformation &amp; modelling</li>
+              <li>Data quality &amp; trustworthy metric layers</li>
+              <li>Bridging engineering rigor with business context</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev aria-label="Previous chapter: The Mindset Shift">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next aria-label="Next chapter: The Fabric Chapter">
+                Next: The Fabric Chapter
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Chapter 6 -->
+          <button
+            type="button"
+            id="story-tab-6"
+            class="chapter-tab"
+            aria-expanded="false"
+            aria-controls="story-panel-6"
+            data-chapter-tab="5"
+          >
+            <span class="chapter-node" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5V19A9 3 0 0 0 15 21.84" />
+                <path d="M21 5V8" />
+                <path d="M21 12L18 17H22L19 22" />
+                <path d="M3 12A9 3 0 0 0 14.59 14.87" />
+              </svg>
+            </span>
+            <span class="chapter-tab-text">
+              <span class="chapter-num">Chapter 06</span>
+              <span class="chapter-title">The Fabric Chapter — Data Engineering</span>
+              <span class="chapter-subtitle">Lakehouses, Bronze–Silver–Gold &amp; NYC 311 practice</span>
+            </span>
+            <span class="chapter-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+
+          <article
+            id="story-panel-6"
+            class="chapter-panel"
+            aria-labelledby="story-panel-heading-6"
+            data-chapter-panel="5"
+            hidden
+          >
+            <div class="chapter-panel-meta">
+              <span class="chapter-counter">Chapter 06 of 06</span>
+              <span class="chapter-lens">End-to-End Architecture</span>
+            </div>
+            <h3 id="story-panel-heading-6" class="chapter-panel-title">
+              The Fabric Chapter — Data Engineering
+            </h3>
+            <p class="chapter-panel-lead">
+              Connecting lakehouse architecture, orchestration, modelling, and analytics into one coherent workflow.
+            </p>
+            <div class="chapter-body">
+              <p>
+                Working with <strong>Microsoft Fabric</strong> brought together the architectural concepts I had been connecting across earlier stages: lakehouses, Bronze–Silver–Gold layering, structured ingestion, transformation, pipeline orchestration, semantic modelling, and downstream Power BI analytics.
+              </p>
+              <p>
+                My <strong>NYC 311 Service Request Resolution Intelligence</strong> project is active, practical evidence of this direction—not a claim of having mastered every tool, but a deliberate build focused on traceable data quality, honest scope documentation, and end-to-end delivery.
+              </p>
+            </div>
+            <ul class="chapter-takeaways" aria-label="Chapter 6 takeaways">
+              <li>Lakehouses &amp; Bronze–Silver–Gold layering</li>
+              <li>Orchestration, modelling &amp; analytics</li>
+              <li>Practical evidence via NYC 311 Intelligence</li>
+            </ul>
+            <div class="chapter-nav-controls">
+              <button type="button" class="chapter-nav-btn" data-story-prev aria-label="Previous chapter: Finding My Direction">
+                <span aria-hidden="true">&larr;</span>
+                Previous
+              </button>
+              <button type="button" class="chapter-nav-btn chapter-nav-btn-next" data-story-next disabled aria-label="Next chapter (none)">
+                Next
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
         </div>
+
+        <aside class="story-closing" aria-label="Professional positioning summary" data-reveal>
+          <div class="story-closing-copy">
+            <p class="story-closing-kicker">Direction &amp; Positioning</p>
+            <p class="story-closing-lead">
+              I'm building towards becoming an Analytics Engineer / Data Engineer with a strong analytical foundation.
+            </p>
+            <p>
+              I enjoy understanding the business problem, investigating the data, designing the transformation process and building the pipelines that make reliable information available for decision-making.
+            </p>
+            <p class="story-closing-motto">
+              Business First. Data Second. The Right Tools for the Job.
+            </p>
+          </div>
+          <div class="story-closing-action">
+            <a class="btn btn-primary" href="#impact">
+              Explore NYC 311 Service Request Resolution Intelligence
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
 

@@ -162,6 +162,124 @@ function initRevealObserver() {
 }
 
 /**
+ * Interactive 6-Chapter Career Journey (Desktop Timeline + Mobile Accordion)
+ */
+function initStoryJourney() {
+  const journey = document.querySelector('[data-story-journey]');
+  if (!journey) return;
+
+  const tabs = Array.from(journey.querySelectorAll('[data-chapter-tab]'));
+  const panels = Array.from(journey.querySelectorAll('[data-chapter-panel]'));
+  if (!tabs.length || tabs.length !== panels.length) return;
+
+  const desktopQuery = window.matchMedia('(min-width: 900px)');
+  let activeIndex = 0;
+
+  function setChapterState(targetIndex, { scrollMobileIntoView = false, focusHeading = false } = {}) {
+    activeIndex = Math.max(0, Math.min(tabs.length - 1, targetIndex));
+
+    tabs.forEach((tab, idx) => {
+      const isSelected = idx === activeIndex;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-expanded', String(isSelected));
+    });
+
+    panels.forEach((panel, idx) => {
+      const isSelected = idx === activeIndex;
+      panel.hidden = !isSelected;
+      panel.classList.toggle('is-active', isSelected);
+    });
+
+    if (scrollMobileIntoView && !desktopQuery.matches) {
+      const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+      tabs[activeIndex].scrollIntoView({ behavior, block: 'nearest' });
+    }
+
+    if (focusHeading) {
+      const heading = panels[activeIndex].querySelector('.chapter-panel-title');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function collapseAllMobile() {
+    tabs.forEach((tab) => {
+      tab.classList.remove('is-active');
+      tab.setAttribute('aria-expanded', 'false');
+    });
+    panels.forEach((panel) => {
+      panel.hidden = true;
+      panel.classList.remove('is-active');
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      const isExpanded = tab.getAttribute('aria-expanded') === 'true';
+      if (!desktopQuery.matches && isExpanded) {
+        collapseAllMobile();
+        return;
+      }
+      setChapterState(idx);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      let nextIdx = null;
+      if (event.key === 'ArrowDown') {
+        nextIdx = (idx + 1) % tabs.length;
+      } else if (event.key === 'ArrowUp') {
+        nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIdx = 0;
+      } else if (event.key === 'End') {
+        nextIdx = tabs.length - 1;
+      }
+
+      if (nextIdx === null) return;
+      event.preventDefault();
+      tabs[nextIdx].focus();
+      if (desktopQuery.matches) {
+        setChapterState(nextIdx);
+      }
+    });
+  });
+
+  journey.addEventListener('click', (event) => {
+    const prevBtn = event.target.closest('[data-story-prev]');
+    const nextBtn = event.target.closest('[data-story-next]');
+    if (!prevBtn && !nextBtn) return;
+
+    const keyboardTriggered = event.detail === 0;
+    if (prevBtn && activeIndex > 0) {
+      setChapterState(activeIndex - 1, {
+        scrollMobileIntoView: true,
+        focusHeading: keyboardTriggered,
+      });
+    } else if (nextBtn && activeIndex < tabs.length - 1) {
+      setChapterState(activeIndex + 1, {
+        scrollMobileIntoView: true,
+        focusHeading: keyboardTriggered,
+      });
+    }
+  });
+
+  // Ensure desktop view always shows an active chapter panel when resizing from collapsed mobile
+  desktopQuery.addEventListener('change', (event) => {
+    if (event.matches) {
+      const anyOpen = tabs.some((tab) => tab.getAttribute('aria-expanded') === 'true');
+      if (!anyOpen) {
+        setChapterState(activeIndex);
+      }
+    }
+  });
+
+  // Initialize cleanly to Chapter 1
+  setChapterState(0);
+}
+
+/**
  * Initialize event listeners and initial hash state
  */
 function init() {
@@ -220,6 +338,7 @@ function init() {
   window.addEventListener('scroll', handleScroll, { passive: true });
 
   initRevealObserver();
+  initStoryJourney();
 
   // Initial state: honor direct URL hash if present, otherwise evaluate scroll position
   const initialHash = window.location.hash.replace(/^#/, '');
