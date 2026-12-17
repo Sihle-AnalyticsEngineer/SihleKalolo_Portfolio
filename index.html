@@ -210,6 +210,8 @@
                 class="portrait-image"
                 width="1024"
                 height="930"
+                decoding="async"
+                fetchpriority="high"
               >
             </div>
             <figcaption class="portrait-caption">
@@ -564,10 +566,43 @@
       </div>
       <nav aria-label="Footer navigation">
         <ul class="footer-nav">
-          <li><a href="#the-story">The Story</a></li>
-          <li><a href="#impact">Impact</a></li>
-          <li><a href="#arsenal">Arsenal</a></li>
-          <li><a href="#connect">Connect</a></li>
+          <li>
+            <a href="#the-story">
+              <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>The Story</span>
+            </a>
+          </li>
+          <li>
+            <a href="#impact">
+              <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+              <span>Impact</span>
+            </a>
+          </li>
+          <li>
+            <a href="#arsenal">
+              <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 12 12 17 22 12" />
+                <polyline points="2 17 12 22 22 17" />
+              </svg>
+              <span>Arsenal</span>
+            </a>
+          </li>
+          <li>
+            <a href="#connect">
+              <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Connect</span>
+            </a>
+          </li>
           <li><a href="#top">Back to top</a></li>
         </ul>
       </nav>

@@ -553,7 +553,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 8%;
 }
 
 .portrait-caption {
@@ -1084,6 +1084,9 @@ a {
 }
 
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   text-decoration: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
