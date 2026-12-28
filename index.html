@@ -866,7 +866,7 @@
                   From business problem to engineering lessons
                 </h4>
               </div>
-              <span class="status-pill">Step 1 Active · Building Step by Step</span>
+              <span class="status-pill" data-nyc-pill>All 7 Stages Interactive · Walkthrough Included</span>
             </div>
 
             <ol class="nyc-stage-grid" aria-label="Seven project stages">
@@ -990,15 +990,15 @@
             </ol>
 
             <div class="nyc-stage-status-bar" aria-live="polite" data-nyc-stage-preview>
-              <span class="nyc-stage-status-tag" data-nyc-stage-tag>Stage 01 · Active</span>
+              <span class="nyc-stage-status-tag" data-nyc-stage-tag>Stage 01 · Complete</span>
               <p class="nyc-stage-status-text" data-nyc-stage-text>
                 <strong>The Business Problem:</strong> Establish why NYC needs operational visibility into service request resolution, backlogs, and incoming workload before diving into the engineering pipeline below.
               </p>
             </div>
           </div>
 
-          <!-- Step 1: Establish the Business Problem -->
-          <section class="nyc-step-problem" aria-labelledby="step-1-heading">
+          <!-- Stage 1: Establish the Business Problem -->
+          <section class="nyc-step-problem nyc-stage-panel is-active" aria-labelledby="step-1-heading" data-nyc-panel="0">
             <div class="nyc-step-header">
               <div>
                 <p class="nyc-step-kicker">Step 1 · Establish the Business Problem</p>
@@ -1171,9 +1171,380 @@
                 “That’s where I came in. My objective was to transform these individual service records into reliable, evidence-based operational intelligence.”
               </blockquote>
               <div class="transition-next">
-                <span class="transition-next-label">Next in the showcase</span>
-                <span class="transition-next-step">Step 2 · Data Ingestion (NYC Open Data API &rarr; Python &rarr; JSON Lines &rarr; MySQL)</span>
+                <span class="transition-next-label">Next stage</span>
+                <button type="button" class="transition-next-btn" data-nyc-goto="1">
+                  <span>Step 2 · Data Ingestion (NYC Open Data API &rarr; Python &rarr; MySQL)</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
               </div>
+            </div>
+          </section>
+
+          <!-- Stage 2: Data Ingestion -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-2-heading" data-nyc-panel="1" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 2 · Data Ingestion</p>
+                <h4 id="step-2-heading" class="nyc-step-title">
+                  Watermarked API extraction, JSON Lines staging &amp; MySQL loading.
+                </h4>
+              </div>
+              <span class="stage-badge">1.73M Rows Staged</span>
+            </div>
+
+            <div class="stage-kpi-strip">
+              <div class="stage-kpi">
+                <span class="stage-kpi-label">API Pagination</span>
+                <strong class="stage-kpi-val">1,000 rows / page</strong>
+                <span class="stage-kpi-sub">Streamed to JSON Lines (.jsonl)</span>
+              </div>
+              <div class="stage-kpi">
+                <span class="stage-kpi-label">Full + Incremental</span>
+                <strong class="stage-kpi-val">1,729,422 rows</strong>
+                <span class="stage-kpi-sub">1,011,980 + 717,442 in MySQL</span>
+              </div>
+              <div class="stage-kpi">
+                <span class="stage-kpi-label">Duplicate Check</span>
+                <strong class="stage-kpi-val">0 duplicates</strong>
+                <span class="stage-kpi-sub">1,019,000 unique_key values</span>
+              </div>
+            </div>
+
+            <div class="stage-evidence" data-evidence-gallery>
+              <div class="evidence-tabs" role="tablist" aria-label="Stage 2 ingestion evidence screenshots">
+                <button type="button" class="evidence-tab is-active" role="tab" aria-selected="true" data-evidence-tab="0">1. Watermark Pagination</button>
+                <button type="button" class="evidence-tab" role="tab" aria-selected="false" data-evidence-tab="1">2. Quality Profiling</button>
+                <button type="button" class="evidence-tab" role="tab" aria-selected="false" data-evidence-tab="2">3. MySQL Stream Load</button>
+                <button type="button" class="evidence-tab" role="tab" aria-selected="false" data-evidence-tab="3">4. Incremental Batch</button>
+                <button type="button" class="evidence-tab" role="tab" aria-selected="false" data-evidence-tab="4">5. Batch Reconciliation</button>
+              </div>
+
+              <div class="evidence-viewer">
+                <figure class="evidence-slide is-active" data-evidence-slide="0">
+                  <img src="assets/nyc311-step2-pagination.png" alt="Terminal output showing watermark-based NYC 311 API pagination into JSON Lines" loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Watermark-based extraction:</strong> Queries the NYC Open Data API using a bounded <code>:updated_at</code> window with a 24-hour overlap, paging 1,000 records at a time into a timestamped <code>.jsonl</code> file.
+                  </figcaption>
+                </figure>
+                <figure class="evidence-slide" data-evidence-slide="1" hidden>
+                  <img src="assets/nyc311-step2-inspect.png" alt="Terminal output from inspect_311.py profiling 1,019,000 rows for missing values and duplicates" loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Pre-load profiling (<code>inspect_311.py</code>):</strong> Verified 1,019,000 rows with 0 duplicates on <code>unique_key</code>, 0% missing core identifiers, and 5.73% missing <code>closed_date</code> (58,381 open requests).
+                  </figcaption>
+                </figure>
+                <figure class="evidence-slide" data-evidence-slide="2" hidden>
+                  <img src="assets/nyc311-step2-load-start.png" alt="Terminal output of load_311_mysql.py streaming records into MySQL" loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Restartable MySQL streaming:</strong> <code>load_311_mysql.py</code> reads JSON Lines records and inserts them into <code>nyc_311_raw.raw_service_requests</code> with 5,000-row progress checkpoints.
+                  </figcaption>
+                </figure>
+                <figure class="evidence-slide" data-evidence-slide="3" hidden>
+                  <img src="assets/nyc311-step2-load-complete.png" alt="Terminal output showing incremental MySQL load completed for 972,000 input records" loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Incremental load completion:</strong> Processed 972,000 input records under batch ID <code>incremental_20261216T061544Z</code> for downstream deduplication and reconciliation.
+                  </figcaption>
+                </figure>
+                <figure class="evidence-slide" data-evidence-slide="4" hidden>
+                  <img src="assets/nyc311-step2-mysql-batches.png" alt="MySQL Workbench query showing batch_id row counts totaling 1,729,422 rows" loading="lazy" decoding="async">
+                  <figcaption>
+                    <strong>Batch reconciliation in MySQL Workbench:</strong> Confirmed <code>full_load_1m</code> (1,011,980 rows) and <code>incremental_20261216T061544Z</code> (717,442 rows) in <code>raw_service_requests</code>.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="0">&larr; Step 1 · Business Problem</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="2">Step 3 · Data Integration &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Stage 3: Data Integration -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-3-heading" data-nyc-panel="2" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 3 · Data Integration</p>
+                <h4 id="step-3-heading" class="nyc-step-title">
+                  Bridging local MySQL storage into Microsoft Fabric Lakehouse.
+                </h4>
+              </div>
+              <span class="stage-badge">Bronze Layer Landed</span>
+            </div>
+
+            <div class="pipeline-flow-diagram" aria-label="Data integration architecture flow">
+              <div class="pipeline-node">
+                <span class="pipeline-node-tag">Source</span>
+                <strong>MySQL Staging</strong>
+                <span><code>nyc_311_raw.raw_service_requests</code></span>
+              </div>
+              <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipeline-node pipeline-node-accent">
+                <span class="pipeline-node-tag">Bridge</span>
+                <strong>On-premises Data Gateway</strong>
+                <span>Secure local-to-cloud connector</span>
+              </div>
+              <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+              <div class="pipeline-node">
+                <span class="pipeline-node-tag">Destination</span>
+                <strong>Fabric Bronze</strong>
+                <span>1,729,422 rows profiled</span>
+              </div>
+            </div>
+
+            <div class="stage-detail-grid">
+              <article class="stage-detail-card">
+                <h5>Gateway &amp; Credential Hygiene</h5>
+                <p>
+                  Connected the local MySQL instance to Microsoft Fabric through an On-premises Data Gateway without hard-coding credentials in notebooks or scripts.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <h5>Refreshed Bronze Reconciliation</h5>
+                <p>
+                  Loaded and profiled <strong>1,729,422</strong> records in Fabric Bronze (up from the earlier <strong>1,019,000</strong>-row snapshot), reconciling row counts directly against MySQL batch totals.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <h5>Explicit Scope Boundary</h5>
+                <p>
+                  Documented that this <code>:updated_at</code>-selected extract reflects recently updated records rather than a complete count of every request ever received by NYC 311.
+                </p>
+              </article>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="1">&larr; Step 2 · Data Ingestion</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="3">Step 4 · Data Transformation &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Stage 4: Data Transformation -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-4-heading" data-nyc-panel="3" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 4 · Data Transformation</p>
+                <h4 id="step-4-heading" class="nyc-step-title">
+                  PySpark Medallion Architecture: Bronze &rarr; Silver &rarr; Gold.
+                </h4>
+              </div>
+              <span class="stage-badge">43 / 43 Checks Passed</span>
+            </div>
+
+            <div class="medallion-grid">
+              <article class="medallion-card medallion-bronze">
+                <div class="medallion-top">
+                  <span class="medallion-tier">Bronze</span>
+                  <span class="medallion-status">Profiled</span>
+                </div>
+                <h5>Raw Lakehouse Landing</h5>
+                <p>
+                  Preserves source fidelity from MySQL. Completed profiling on the initial 1,019,000-row snapshot and the refreshed 1,729,422-row extract.
+                </p>
+              </article>
+
+              <article class="medallion-card medallion-silver">
+                <div class="medallion-top">
+                  <span class="medallion-tier">Silver v4</span>
+                  <span class="medallion-status">26 / 26 Checks</span>
+                </div>
+                <h5>Cleansed &amp; Standardized</h5>
+                <p>
+                  Standardized types, timestamps, and location/agency attributes across <strong>34 columns</strong>, retaining 100% of rows (1,019,000) in the initial medallion run.
+                </p>
+              </article>
+
+              <article class="medallion-card medallion-gold">
+                <div class="medallion-top">
+                  <span class="medallion-tier">Gold Star Schema</span>
+                  <span class="medallion-status">17 / 17 Checks</span>
+                </div>
+                <h5>Analytical Star Schema</h5>
+                <p>
+                  Modelled in PySpark into <strong>1 fact table</strong> and <strong>6 dimension tables</strong> for fast BI slicing. Next step: reprocess the refreshed 1.73M Bronze extract through Silver and Gold.
+                </p>
+              </article>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="2">&larr; Step 3 · Data Integration</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="4">Step 5 · Business Intelligence &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Stage 5: Business Intelligence -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-5-heading" data-nyc-panel="4" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 5 · Business Intelligence</p>
+                <h4 id="step-5-heading" class="nyc-step-title">
+                  Power BI dashboards answering the three operational questions.
+                </h4>
+              </div>
+              <span class="stage-badge">Dashboard Complete</span>
+            </div>
+
+            <div class="stage-detail-grid">
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">View 01 · Capacity</span>
+                <h5>Intake vs. Closure Throughput</h5>
+                <p>
+                  Tracks weekly request volume against closure rates across agencies to highlight whether operational capacity is keeping pace with demand.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">View 02 · Slowest</span>
+                <h5>Resolution Time Bottlenecks</h5>
+                <p>
+                  Ranks complaint categories and agencies by resolution duration so teams can pinpoint where service requests stall longest.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">View 03 · Open Work</span>
+                <h5>Unresolved Backlog Exposure</h5>
+                <p>
+                  Surfaces where open requests accumulate when incoming volume outpaces closures, paired with clear extract-window caveats.
+                </p>
+              </article>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="3">&larr; Step 4 · Data Transformation</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="5">Step 6 · Workload Forecasting &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Stage 6: Workload Forecasting -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-6-heading" data-nyc-panel="5" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 6 · Workload Forecasting</p>
+                <h4 id="step-6-heading" class="nyc-step-title">
+                  Weekly agency workload forecasting &amp; WAPE backtesting.
+                </h4>
+              </div>
+              <span class="stage-badge">16.2% Pooled WAPE</span>
+            </div>
+
+            <p class="stage-lead">
+              Built weekly agency workload forecasts to estimate incoming demand and expected closures across 2–4-week horizons. In a limited backtest, the recency-weighted average achieved the lowest pooled Weighted Absolute Percentage Error (WAPE):
+            </p>
+
+            <div class="wape-comparison">
+              <div class="wape-row is-best">
+                <div class="wape-meta">
+                  <strong>Recency-weighted average</strong>
+                  <span>Best 2–4-week backtest</span>
+                </div>
+                <div class="wape-bar-wrap">
+                  <div class="wape-bar" style="width: 78%;"></div>
+                </div>
+                <span class="wape-score">16.2% WAPE</span>
+              </div>
+              <div class="wape-row">
+                <div class="wape-meta">
+                  <strong>Four-week moving average</strong>
+                  <span>Baseline</span>
+                </div>
+                <div class="wape-bar-wrap">
+                  <div class="wape-bar" style="width: 84%;"></div>
+                </div>
+                <span class="wape-score">17.4% WAPE</span>
+              </div>
+              <div class="wape-row">
+                <div class="wape-meta">
+                  <strong>Last observed week</strong>
+                  <span>Naive persistence</span>
+                </div>
+                <div class="wape-bar-wrap">
+                  <div class="wape-bar" style="width: 86%;"></div>
+                </div>
+                <span class="wape-score">17.6% WAPE</span>
+              </div>
+            </div>
+
+            <div class="callout-note">
+              <h4>Validation Status</h4>
+              <p>
+                The November forecast snapshot is saved and unchanged. Next step: process the refreshed 1,729,422-row Bronze extract through Silver and Gold, then score the saved forecast against actuals.
+              </p>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="4">&larr; Step 5 · Business Intelligence</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="6">Step 7 · Engineering Challenges &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Stage 7: Engineering Challenges & Lessons -->
+          <section class="nyc-step-panel nyc-stage-panel" aria-labelledby="step-7-heading" data-nyc-panel="6" hidden>
+            <div class="nyc-step-header">
+              <div>
+                <p class="nyc-step-kicker">Step 7 · Engineering Challenges &amp; Lessons</p>
+                <h4 id="step-7-heading" class="nyc-step-title">
+                  Root cause analysis, data quality discipline &amp; paused automation.
+                </h4>
+              </div>
+              <span class="stage-badge stage-badge-warm">Honest Engineering</span>
+            </div>
+
+            <div class="stage-detail-grid">
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">Lesson 01 · Scope</span>
+                <h5>Update-Time vs. Full History</h5>
+                <p>
+                  Extracting on <code>:updated_at</code> is ideal for incremental syncs, but it does not equal total historical intake. Documenting this boundary prevented misinterpreting extract totals as all-time NYC 311 counts.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">Lesson 02 · Automation</span>
+                <h5>Paused Fabric Scheduling</h5>
+                <p>
+                  Daily pipeline automation in Microsoft Fabric was paused after hitting a Fabric Preview connection and credential-access limitation. Credentials were never hard-coded, and the pause is reported transparently rather than overclaimed.
+                </p>
+              </article>
+              <article class="stage-detail-card">
+                <span class="stage-card-kicker">Lesson 03 · Validation</span>
+                <h5>Frozen Forecast Integrity</h5>
+                <p>
+                  Rather than retrofitting predictions after new data arrived, the November forecast snapshot remains frozen so it can be audited honestly once the refreshed 1.73M-row extract reaches Gold.
+                </p>
+              </article>
+            </div>
+
+            <div class="stage-nav-footer">
+              <button type="button" class="transition-prev-btn" data-nyc-goto="5">&larr; Step 6 · Workload Forecasting</button>
+              <button type="button" class="transition-next-btn" data-nyc-goto="0">Back to Step 1 · Business Problem &rarr;</button>
+            </div>
+          </section>
+
+          <!-- Project Walkthrough Video -->
+          <section class="nyc-walkthrough" aria-labelledby="walkthrough-heading">
+            <div class="nyc-walkthrough-header">
+              <div>
+                <p class="nyc-step-kicker">Project Walkthrough</p>
+                <h4 id="walkthrough-heading" class="nyc-walkthrough-title">
+                  Watch the end-to-end NYC 311 pipeline &amp; Power BI walkthrough
+                </h4>
+              </div>
+              <a
+                href="https://www.youtube.com/watch?v=17he_6ck_5k"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="walkthrough-ext-link"
+              >
+                <span>Open on YouTube</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+            <div class="walkthrough-video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/17he_6ck_5k"
+                title="NYC 311 Service Request Resolution Intelligence — Project Walkthrough"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
             </div>
           </section>
 
@@ -1183,22 +1554,15 @@
               <h4>Scope, Validation &amp; Automation Transparency</h4>
               <ul>
                 <li>
-                  <strong>Initial dataset boundary:</strong> The 1.019M+ record figure reflects the update-time-selected initial project extract and does not represent every request ever received by NYC 311.
+                  <strong>Initial vs. refreshed boundary:</strong> The 1.019M+ initial snapshot and 1,729,422-row refreshed Bronze extract reflect update-time-selected (<code>:updated_at</code>) data and do not represent every request ever received by NYC 311.
                 </li>
                 <li>
-                  <strong>Forecast validation:</strong> Saved November workload forecasts have not yet been evaluated against newly refreshed actual data; that comparison remains a planned validation step.
+                  <strong>Forecast validation:</strong> Saved November workload forecasts have not yet been evaluated against the newly refreshed actuals; reprocessing the refreshed extract through Silver and Gold is the next validation step.
                 </li>
                 <li>
-                  <strong>Pipeline automation:</strong> Daily automated pipeline execution in Microsoft Fabric was explored as an implementation phase and paused due to connection and credential-access limitations rather than claimed as operational.
+                  <strong>Pipeline automation:</strong> Daily automated pipeline execution in Microsoft Fabric was explored and paused due to a Fabric Preview connection and credential-access limitation rather than claimed as operational.
                 </li>
               </ul>
-            </div>
-
-            <div class="placeholder-card" role="note" aria-label="Upcoming walkthrough video and Stage 2-7 documentation">
-              <div class="placeholder-badge">Showcase Progress</div>
-              <p>
-                <strong>Walkthrough video &amp; Stages 2–7:</strong> Step 1 is implemented above. Next up: documenting Step 2 (Data Ingestion) through Step 7 (Engineering Challenges) and embedding your project walkthrough video with inline playback controls.
-              </p>
             </div>
           </div>
         </article>
@@ -1221,7 +1585,7 @@
             Capabilities, practices, and growing toolkit.
           </h2>
           <p class="section-intro">
-            Organized around the core stages of turning raw operational records into trustworthy analysis. Unconfirmed tool specifics are marked as placeholders for you to fill in.
+            Organized around the core stages of turning raw operational records into trustworthy analysis.
           </p>
         </div>
 
@@ -1240,8 +1604,8 @@
               <li>Schema standardization</li>
               <li>Time-window &amp; scope documentation</li>
             </ul>
-            <p class="placeholder-line">
-              <span class="placeholder-inline">[Placeholder: Add SQL dialect, Python, dbt, or storage tools you used]</span>
+            <p class="arsenal-tools">
+              Python · SQL (MySQL) · PySpark · Microsoft Fabric Lakehouse · REST APIs · AWS S3
             </p>
           </article>
 
@@ -1259,8 +1623,8 @@
               <li>Workload forecasting</li>
               <li>Forecast-vs-actual validation design</li>
             </ul>
-            <p class="placeholder-line">
-              <span class="placeholder-inline">[Placeholder: Add forecasting packages or statistical methods]</span>
+            <p class="arsenal-tools">
+              Pandas · NumPy · scikit-learn · XGBoost · Rolling &amp; recency-weighted baselines · WAPE evaluation
             </p>
           </article>
 
@@ -1278,8 +1642,8 @@
               <li>Caveat-aware narrative writing</li>
               <li>Clear metric definitions</li>
             </ul>
-            <p class="placeholder-line">
-              <span class="placeholder-inline">[Placeholder: Add Power BI features (DAX, Power Query) or other BI tools]</span>
+            <p class="arsenal-tools">
+              Power BI · DAX · Star Schema Modelling · Capacity, Slowest &amp; Open Work Dashboards
             </p>
           </article>
         </div>
@@ -1304,10 +1668,10 @@
             <p>
               Whether you are hiring for an emerging analytics engineering role, reviewing the NYC311 case study, or interested in collaborating on structured data projects, I would be glad to connect.
             </p>
-            <div class="placeholder-card" role="note" aria-label="Editable contact note placeholder">
-              <div class="placeholder-badge">Editable Placeholder</div>
+            <div class="availability-card" role="note" aria-label="Availability and role preferences">
+              <div class="availability-badge">Available for Roles</div>
               <p>
-                <strong>Availability &amp; preferences:</strong> Replace the channel placeholders on the right with your active email and profile URLs, and add a short note on the roles or collaborations you are open to.
+                <strong>Location &amp; focus:</strong> Based in Randburg, Gauteng, South Africa (open to remote, hybrid, and on-site roles). Open to Junior Data Engineer, Analytics Engineer, and BI Developer opportunities.
               </p>
             </div>
           </div>
@@ -1318,30 +1682,30 @@
               <li class="channel-item">
                 <div>
                   <span class="channel-label">Email</span>
-                  <span class="channel-value placeholder-inline">[Placeholder: your.email@example.com]</span>
+                  <a href="mailto:kalolohlesi@gmail.com" class="channel-value channel-link">kalolohlesi@gmail.com</a>
                 </div>
                 <span class="channel-hint">Primary contact</span>
               </li>
               <li class="channel-item">
                 <div>
                   <span class="channel-label">GitHub</span>
-                  <span class="channel-value placeholder-inline">[Placeholder: github.com/your-handle]</span>
+                  <a href="https://github.com/Sihle-AnalyticsEngineer" target="_blank" rel="noopener noreferrer" class="channel-value channel-link">github.com/Sihle-AnalyticsEngineer</a>
                 </div>
                 <span class="channel-hint">Code &amp; notebooks</span>
               </li>
               <li class="channel-item">
                 <div>
                   <span class="channel-label">LinkedIn</span>
-                  <span class="channel-value placeholder-inline">[Placeholder: linkedin.com/in/your-handle]</span>
+                  <a href="https://www.linkedin.com/in/sihle-k-099726397" target="_blank" rel="noopener noreferrer" class="channel-value channel-link">linkedin.com/in/sihle-k-099726397</a>
                 </div>
                 <span class="channel-hint">Professional profile</span>
               </li>
               <li class="channel-item">
                 <div>
                   <span class="channel-label">Resume / CV</span>
-                  <span class="channel-value placeholder-inline">[Placeholder: Link or PDF once ready]</span>
+                  <a href="mailto:kalolohlesi@gmail.com?subject=CV%20Request%20%E2%80%94%20Sihle%20Kalolo" class="channel-value channel-link">Available on request via email</a>
                 </div>
-                <span class="channel-hint">Optional download</span>
+                <span class="channel-hint">+27 63 433 2340</span>
               </li>
             </ul>
           </div>

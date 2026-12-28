@@ -280,10 +280,13 @@ function initStoryJourney() {
 }
 
 /**
- * NYC 311 Showcase: 7-Stage Roadmap Selector & Step 1 Visual Sequence
+ * NYC 311 Showcase: 7-Stage Interactive Pipeline, Stage 2 Evidence Gallery & Step 1 Sequence
  */
 function initNycShowcase() {
   const journey = document.querySelector('[data-nyc-journey]');
+  const showcase = document.querySelector('.nyc-showcase');
+  const stagePanels = showcase ? Array.from(showcase.querySelectorAll('[data-nyc-panel]')) : [];
+
   if (journey) {
     const stageButtons = Array.from(journey.querySelectorAll('[data-nyc-stage]'));
     const statusTag = journey.querySelector('[data-nyc-stage-tag]');
@@ -291,58 +294,112 @@ function initNycShowcase() {
 
     const stageDetails = [
       {
-        tag: 'Stage 01 · Active',
+        tag: 'Stage 01 · Complete',
         title: 'The Business Problem',
-        summary: 'Establish why NYC needs operational visibility into service request resolution, backlogs, and incoming workload in Step 1 below.',
+        summary: 'Establish why NYC needs operational visibility into service request resolution, backlogs, and incoming workload before diving into the engineering pipeline.',
       },
       {
-        tag: 'Stage 02 · Next Up',
+        tag: 'Stage 02 · Complete',
         title: 'Data Ingestion',
-        summary: 'NYC Open Data API extraction in Python, persisted as JSON Lines and loaded into MySQL (next step to be documented).',
+        summary: 'Watermarked NYC Open Data API extraction in Python, streamed to JSON Lines (.jsonl) and reconciled in MySQL across 1,729,422 staged rows.',
       },
       {
-        tag: 'Stage 03 · Roadmap',
+        tag: 'Stage 03 · Complete',
         title: 'Data Integration',
-        summary: 'Connecting local MySQL storage through an On-premises Data Gateway into a Microsoft Fabric Lakehouse.',
+        summary: 'Connected local MySQL storage through an On-premises Data Gateway into Microsoft Fabric Lakehouse Bronze with boundary documentation.',
       },
       {
-        tag: 'Stage 04 · Roadmap',
+        tag: 'Stage 04 · Medallion',
         title: 'Data Transformation',
-        summary: 'Medallion progression across Bronze, Silver, and Gold layers with schema validation, cleansing, and analytical modelling.',
+        summary: 'PySpark Bronze, Silver v4 (34 columns, 26/26 checks), and Gold star schema (1 fact, 6 dimensions, 17/17 checks); refreshed 1.73M extract queued next.',
       },
       {
-        tag: 'Stage 05 · Roadmap',
+        tag: 'Stage 05 · Complete',
         title: 'Business Intelligence',
-        summary: 'Power BI dashboards designed to answer the three operational questions around resolution time, backlogs, and agency load.',
+        summary: 'Power BI descriptive dashboards across Capacity, Slowest, and Open Work answering the three core operational questions.',
       },
       {
-        tag: 'Stage 06 · Roadmap',
+        tag: 'Stage 06 · In Validation',
         title: 'Workload Forecasting',
-        summary: 'Forecasting incoming requests and expected closures to anticipate future workload and backlog pressure.',
+        summary: 'Weekly agency workload forecasts achieving 16.2% pooled WAPE (recency-weighted) in backtesting; November snapshot awaiting refreshed-actuals validation.',
       },
       {
-        tag: 'Stage 07 · Roadmap',
+        tag: 'Stage 07 · Lessons',
         title: 'Engineering Challenges & Lessons',
-        summary: 'Root cause analysis, data quality findings, and why Fabric daily pipeline automation was paused due to connection and credential-access limits.',
+        summary: 'Update-time boundary discipline, credential hygiene, and why Fabric daily pipeline automation was transparently paused.',
       },
     ];
 
+    function setActiveStage(targetIdx, { scrollToPanel = false } = {}) {
+      const idx = Math.max(0, Math.min(stageButtons.length - 1, targetIdx));
+
+      stageButtons.forEach((item, itemIdx) => {
+        const active = itemIdx === idx;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+
+      stagePanels.forEach((panel) => {
+        const panelIdx = Number(panel.dataset.nycPanel);
+        const active = panelIdx === idx;
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active);
+      });
+
+      const detail = stageDetails[idx];
+      if (detail && statusTag && statusText) {
+        statusTag.textContent = detail.tag;
+        statusText.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = `${detail.title}: `;
+        statusText.append(strong, document.createTextNode(detail.summary));
+      }
+
+      if (scrollToPanel && stagePanels[idx]) {
+        const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+        stagePanels[idx].scrollIntoView({ behavior, block: 'nearest' });
+      }
+    }
+
     stageButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
-        stageButtons.forEach((item, itemIdx) => {
-          const active = itemIdx === idx;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-pressed', String(active));
-        });
+        setActiveStage(idx);
+      });
+    });
 
-        const detail = stageDetails[idx];
-        if (detail && statusTag && statusText) {
-          statusTag.textContent = detail.tag;
-          statusText.textContent = '';
-          const strong = document.createElement('strong');
-          strong.textContent = `${detail.title}: `;
-          statusText.append(strong, document.createTextNode(detail.summary));
+    if (showcase) {
+      showcase.addEventListener('click', (event) => {
+        const gotoBtn = event.target.closest('[data-nyc-goto]');
+        if (!gotoBtn) return;
+        const targetIdx = Number(gotoBtn.dataset.nycGoto);
+        if (!Number.isNaN(targetIdx)) {
+          setActiveStage(targetIdx, { scrollToPanel: true });
         }
+      });
+    }
+
+    setActiveStage(0);
+  }
+
+  // Stage 2 Evidence Screenshot Gallery
+  const gallery = document.querySelector('[data-evidence-gallery]');
+  if (gallery) {
+    const tabs = Array.from(gallery.querySelectorAll('[data-evidence-tab]'));
+    const slides = Array.from(gallery.querySelectorAll('[data-evidence-slide]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = Number(tab.dataset.evidenceTab);
+        tabs.forEach((t) => {
+          const active = Number(t.dataset.evidenceTab) === target;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        slides.forEach((s) => {
+          const active = Number(s.dataset.evidenceSlide) === target;
+          s.hidden = !active;
+          s.classList.toggle('is-active', active);
+        });
       });
     });
   }

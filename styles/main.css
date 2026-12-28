@@ -2150,6 +2150,20 @@ html.js-enabled [data-reveal].is-visible {
     gap: var(--space-6);
   }
 
+  .stage-kpi-strip,
+  .stage-detail-grid,
+  .medallion-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pipeline-flow-diagram {
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+  }
+
+  .pipeline-arrow {
+    transform: none;
+  }
+
   .nyc-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2192,4 +2206,546 @@ html.js-enabled [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   NYC 311 Stages 2-7, Evidence Gallery, Walkthrough Video & Updated Cards
+   ========================================================================== */
+
+.nyc-step-panel {
+  padding-top: var(--space-6);
+}
+
+.nyc-stage-panel[hidden] {
+  display: none;
+}
+
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.stage-badge-warm {
+  color: var(--color-warm);
+  background-color: var(--color-warm-soft);
+}
+
+.stage-lead {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  max-width: 68ch;
+  margin-bottom: var(--space-4);
+}
+
+.stage-kpi-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stage-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--space-4);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stage-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-subtle);
+}
+
+.stage-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-ink);
+}
+
+.stage-kpi-sub {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+/* Stage 2 Evidence Gallery */
+.stage-evidence {
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.evidence-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.evidence-tab {
+  padding: 0.42rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.evidence-tab:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.evidence-tab.is-active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.evidence-slide {
+  margin: 0;
+}
+
+.evidence-slide[hidden] {
+  display: none;
+}
+
+.evidence-slide img {
+  width: 100%;
+  max-height: 26rem;
+  object-fit: contain;
+  background-color: #0d1117;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.evidence-slide figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: var(--leading-normal);
+}
+
+.evidence-slide figcaption code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background-color: var(--color-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+}
+
+/* Stage 3 Pipeline Flow Diagram */
+.pipeline-flow-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.pipeline-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pipeline-node-accent {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.pipeline-node-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.pipeline-node strong {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.pipeline-node span:last-child {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.pipeline-arrow {
+  justify-self: center;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  transform: rotate(90deg);
+}
+
+/* Shared Stage Detail & Medallion Grids */
+.stage-detail-grid,
+.medallion-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.stage-detail-card,
+.medallion-card {
+  padding: var(--space-4);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stage-card-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.stage-detail-card h5,
+.medallion-card h5 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-ink);
+  margin-bottom: 0.45rem;
+}
+
+.stage-detail-card p,
+.medallion-card p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: var(--leading-normal);
+}
+
+.stage-detail-card code,
+.callout-note code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: var(--color-bg);
+  padding: 0.08rem 0.32rem;
+  border-radius: var(--radius-sm);
+}
+
+.medallion-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.medallion-tier {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.medallion-bronze {
+  border-top: 3px solid #9e472a;
+}
+
+.medallion-bronze .medallion-tier {
+  color: #9e472a;
+}
+
+.medallion-silver {
+  border-top: 3px solid #5f6875;
+}
+
+.medallion-silver .medallion-tier {
+  color: #4b5563;
+}
+
+.medallion-gold {
+  border-top: 3px solid var(--color-accent);
+}
+
+.medallion-gold .medallion-tier {
+  color: var(--color-accent);
+}
+
+.medallion-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+/* Stage 6 WAPE Comparison */
+.wape-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.wape-row {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .wape-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .wape-bar-wrap {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+.wape-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.wape-meta strong {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.wape-meta span {
+  font-size: var(--text-xs);
+  color: var(--color-ink-subtle);
+}
+
+.wape-bar-wrap {
+  height: 0.6rem;
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.wape-bar {
+  height: 100%;
+  background-color: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.wape-row.is-best .wape-bar {
+  background-color: var(--color-accent);
+}
+
+.wape-score {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+.wape-row.is-best .wape-score {
+  color: var(--color-accent);
+}
+
+/* Stage Sequential Nav Footer */
+.stage-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.transition-prev-btn,
+.transition-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.transition-prev-btn {
+  background-color: var(--color-surface-muted);
+  color: var(--color-ink-muted);
+  border: 1px solid var(--color-border);
+}
+
+.transition-prev-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.transition-next-btn {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+}
+
+.transition-next-btn:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Project Walkthrough Video */
+.nyc-walkthrough {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.nyc-walkthrough-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.nyc-walkthrough-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: var(--leading-snug);
+}
+
+.walkthrough-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.walkthrough-ext-link:hover {
+  background-color: var(--color-border);
+}
+
+.walkthrough-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: #0d1117;
+  box-shadow: var(--shadow-card);
+}
+
+.walkthrough-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Arsenal Tools & Connect Availability */
+.arsenal-tools {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  line-height: var(--leading-normal);
+}
+
+.availability-card {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.availability-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-surface);
+  background-color: var(--color-accent);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-2);
+}
+
+.availability-card p {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.channel-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.channel-link:hover {
+  text-decoration: underline;
 }
